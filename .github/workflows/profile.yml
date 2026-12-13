@@ -34,7 +34,8 @@ jobs:
           python city/terminal.py
           python city/dashboard.py
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # PROFILE_TOKEN: read-only token that can also see private repos (commit counts).
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
 
       - name: Commit changes
         run: |
