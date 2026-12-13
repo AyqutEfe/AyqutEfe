@@ -37,6 +37,7 @@ jobs:
         env:
           # PROFILE_TOKEN: read-only token that can also see private repos (commit counts).
           GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
+          FALLBACK_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Commit changes
         run: |

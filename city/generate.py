@@ -97,8 +97,16 @@ def api(url: str, token: str | None, data: bytes | None = None):
     req.add_header("User-Agent", "profile-city-generator")
     if token:
         req.add_header("Authorization", f"Bearer {token}")
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        return resp.headers, json.loads(resp.read() or b"null")
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            return resp.headers, json.loads(resp.read() or b"null")
+    except urllib.error.HTTPError as err:
+        # An expired or revoked PROFILE_TOKEN gives 401: retry once with the workflow's own token.
+        fallback = os.environ.get("FALLBACK_TOKEN")
+        if err.code == 401 and fallback and fallback != token:
+            print("Token rejected, retrying with FALLBACK_TOKEN", file=sys.stderr)
+            return api(url, fallback, data)
+        raise
 
 
 def commit_count(user: str, repo: str, token: str | None) -> int | None:
