@@ -2,7 +2,8 @@ name: Update profile city
 
 on:
   schedule:
-    - cron: "0 3 * * *"
+    # Several runs a day: scheduled runs are often delayed for hours or dropped.
+    - cron: "17 3,9,15,21 * * *"
   workflow_dispatch:
   push:
     branches: [main]
